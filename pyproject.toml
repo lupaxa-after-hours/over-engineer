@@ -1,0 +1,144 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lupaxa-over-engineer"
+dynamic = ["version"]
+description = "Offline command-line generator of satirical enterprise architectures for simple problems."
+readme = "README.md"
+license = { file = "LICENCE" }
+requires-python = ">=3.11"
+
+authors = [
+  { name = "The Lupaxa Project" }
+]
+
+keywords = ["architecture", "satire", "cli", "humor", "offline"]
+
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Games/Entertainment",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/lupaxa-after-hours/over-engineer"
+Documentation = "https://github.com/lupaxa-after-hours/over-engineer"
+Repository = "https://github.com/lupaxa-after-hours/over-engineer"
+Issues = "https://github.com/lupaxa-after-hours/over-engineer/issues"
+
+[project.scripts]
+over-engineer = "lupaxa.over_engineer.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.6.0",
+  "mypy>=1.12.0",
+  "hatch>=1.12.0",
+  "bump-my-version>=1.2.0",
+  "pip-audit>=2.7.0",
+]
+test = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+]
+
+[tool.hatch.version]
+path = "src/lupaxa/over_engineer/version.py"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/**",
+  "README.md",
+  "LICENCE",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lupaxa"]
+
+[tool.ruff]
+line-length = 200
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "I",
+  "B",
+  "S",
+  "UP",
+  "SIM",
+  "C4",
+  "ISC",
+  "D",
+  "ANN",
+  "PT",
+]
+
+ignore = [
+  "D200",
+  "D201",
+  "D202",
+  "D203",
+  "D204",
+  "D205",
+  "D206",
+  "D207",
+  "D208",
+  "D209",
+  "D210",
+  "D211",
+  "D212",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+  "S101",
+  "S105",
+  "S311",
+  "S603",
+  "ANN001",
+  "ANN201",
+]
+"src/lupaxa/over_engineer/catalog.py" = ["S311"]
+"src/lupaxa/over_engineer/factory.py" = ["S311"]
+"src/lupaxa/over_engineer/interpret.py" = ["S311"]
+"src/lupaxa/over_engineer/cli.py" = ["S311"]
+"src/lupaxa/over_engineer/diagrams.py" = ["S603"]
+"src/lupaxa/over_engineer/ai.py" = ["S310"]
+"src/lupaxa/over_engineer/model.py" = ["ANN401"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src", "tests"]
+mypy_path = "src"
+explicit_package_bases = true
+namespace_packages = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "-ra -q --disable-warnings"
+testpaths = ["tests"]
+pythonpath = ["src"]
